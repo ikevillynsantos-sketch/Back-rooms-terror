@@ -9,7 +9,26 @@
 // botões que não funcionavam, logo gigante deitado sem botão nenhum.
 // Se o servidor gratuito estiver dormindo e demorar, cai para a
 // versão guardada em 3 segundos, para o app não ficar só no logo.
-const CACHE = "backrooms-terror-v3";
+//
+// v4: nunca guarda nem entrega PÁGINA (text/html) no lugar de modelo,
+// logo ou áudio. Era isso que sumia com a personagem, o monstro e o
+// logo no aplicativo instalado (aparecia só o texto do logo): numa
+// versão em que os arquivos ainda não tinham subido, o servidor
+// respondia a página do jogo para o pedido do modelo/logo, e ela
+// ficou guardada no aparelho naquele endereço. Trocar o nome do
+// cache apaga tudo que estava guardado errado, e a conferência do
+// tipo impede guardar errado de novo.
+const CACHE = "backrooms-terror-v4";
+
+// Verdadeiro quando a resposta é uma página mas o pedido era de um
+// arquivo do jogo (modelo, imagem, áudio): resposta errada, não serve
+// nem para entregar nem para guardar.
+function respostaErrada(url, res) {
+  if (!res) return true;
+  const tipo = res.headers.get("content-type") || "";
+  const arquivo = /\.(glb|webp|png|jpe?g|mp3|ogg|wav|css|js|webmanifest)$/i.test(url.pathname);
+  return arquivo && tipo.includes("text/html");
+}
 const ESSENCIAIS = [
   "./",
   "./index.html",
@@ -42,6 +61,7 @@ self.addEventListener("activate", (event) => {
 // servidor está acordado; versão guardada quando ele está dormindo
 // ou sem internet. A resposta nova sempre atualiza o guardado.
 function redePrimeiro(req, chaveCache) {
+  const url = new URL(req.url);
   return caches.open(CACHE).then((cache) =>
     new Promise((resolve) => {
       let entregue = false;
@@ -53,7 +73,7 @@ function redePrimeiro(req, chaveCache) {
       };
       const daRede = fetch(req)
         .then((res) => {
-          if (res.ok) cache.put(chaveCache || req, res.clone());
+          if (res.ok && !respostaErrada(url, res)) cache.put(chaveCache || req, res.clone());
           return res;
         })
         .catch(() => null);
@@ -92,12 +112,19 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Modelos, áudios e ícones: entrega o guardado na hora e atualiza
-  // por trás (são grandes e quase nunca mudam).
+  // por trás (são grandes e quase nunca mudam). Guardado errado
+  // (página no lugar do arquivo) é jogado fora e busca na rede.
   event.respondWith(
-    caches.match(req).then((guardado) => {
+    caches.match(req).then((guardadoBruto) => {
+      const guardado = guardadoBruto && !respostaErrada(url, guardadoBruto)
+        ? guardadoBruto
+        : null;
+      if (guardadoBruto && !guardado) {
+        caches.open(CACHE).then((cache) => cache.delete(req)).catch(() => {});
+      }
       const daRede = fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !respostaErrada(url, res)) {
             const copia = res.clone();
             caches.open(CACHE).then((cache) => cache.put(req, copia));
           }

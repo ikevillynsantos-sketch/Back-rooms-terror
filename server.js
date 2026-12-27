@@ -576,8 +576,14 @@ const server = http.createServer((req, res) => {
 
   if (req.method === "GET" || req.method === "HEAD") {
     if (servirArquivo(req, res, pathname)) return;
-    // Qualquer outro caminho abre o jogo (tela de início com o logo).
-    if (servirArquivo(req, res, "/")) return;
+    // Só caminho de PÁGINA (sem extensão de arquivo) abre o jogo.
+    // Pedido de arquivo que não existe (modelo .glb, logo .webp,
+    // áudio...) recebe 404 de verdade: antes ele recebia a página do
+    // jogo com "200 OK", o celular guardava essa página no lugar do
+    // logo e dos modelos, e a personagem, o monstro e o logo sumiam
+    // da tela no aplicativo instalado (só aparecia o texto do logo).
+    const pareceArquivo = /\.[a-z0-9]{2,5}$/i.test(pathname);
+    if (!pareceArquivo && servirArquivo(req, res, "/")) return;
   }
 
   res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

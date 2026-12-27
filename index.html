@@ -60,7 +60,7 @@
   </head>
   <body>
     <div id="carregando" role="status" aria-label="Carregando o Backrooms Terror">
-      <img src="./logo-quadrado.webp" alt="Logo quadrado do jogo Backrooms Terror: o monstro preto de cabeça torta no corredor amarelo das Backrooms" />
+      <img src="./logo-quadrado.webp" alt="Logo quadrado do jogo Backrooms Terror: o monstro preto de cabeça torta no corredor amarelo das Backrooms" onerror="var n=Number(this.dataset.t||0);if(n<6){this.dataset.t=n+1;var img=this;setTimeout(function(){img.src='./logo-quadrado.webp?recarregar='+Date.now()+'-'+(n+1);},700+n*600);}" />
       <div class="titulo">CARREGANDO O TERROR...</div>
       <div class="barra"><div></div></div>
       <div class="dica">Na primeira vez, o servidor gratuito pode demorar até 1 minuto para acordar. Depois abre rapidinho.</div>
