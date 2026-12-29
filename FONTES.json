@@ -1,0 +1,176 @@
+{
+  "backup_user": {
+    "source": "/workspace/Back-rooms-terror-backup-main.zip (ikevillynsantos-sketch/Back-rooms-terror, main @ 74faed6)",
+    "models": [
+      "./personagem-masculino.glb",
+      "./personagem-feminina.glb"
+    ],
+    "audio": [
+      "whistle_1.mp3",
+      "whistle_2.mp3",
+      "whistle_3.mp3",
+      "monster_roar_1.mp3",
+      "monster_roar_2.mp3",
+      "scream_male.mp3",
+      "scream_female.mp3",
+      "monster_eat.mp3",
+      "monster_choke.mp3",
+      "monster_chew.mp3",
+      "monster_blood.mp3"
+    ]
+  },
+  "cc0_textures": {
+    "source": "ambientCG (CC0 1.0)",
+    "url": "https://ambientcg.com",
+    "materials": [
+      "Carpet016",
+      "Wallpaper001A (enhanced with crisp pinstripe & walnut baseboard)",
+      "OfficeCeiling001",
+      "Tiles141 (tinted clean aqua pool tiles)",
+      "Concrete034",
+      "Metal032",
+      "Wood066"
+    ]
+  },
+  "cc0_audio": {
+    "meta_open_sound": {
+      "license": "CC0 1.0",
+      "url": "https://github.com/facebookincubator/Meta-open-sound"
+    },
+    "voicenux": {
+      "license": "CC0 1.0 (Freesound recordings)",
+      "url": "https://github.com/Voicenux/voicenux"
+    },
+    "opengameart_music": [
+      {
+        "file": "./music_dark_ambient.mp3",
+        "title": "Dark Ambience Loop",
+        "author": "Iwan Gabovitch (qubodup)",
+        "url": "https://opengameart.org/content/dark-ambience-loop"
+      },
+      {
+        "file": "./music_caverns.mp3",
+        "title": "Ancient caverns (horror ambient loop)",
+        "author": "congusbongus",
+        "license": "CC0 1.0",
+        "url": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop"
+      }
+    ]
+  },
+  "cc0_street_models": {
+    "./car_sedan_blue.glb": {
+      "name": "Blue Sedan Car",
+      "slug": "blue-sedan-car",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/blue-sedan-car",
+      "triangles": 19858,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (1886KB -> 954KB)"
+    },
+    "./car_suv_red.glb": {
+      "name": "Red Electric SUV",
+      "slug": "red-electric-suv",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/red-electric-suv",
+      "triangles": 19650,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (1420KB -> 750KB)"
+    },
+    "./motorcycle.glb": {
+      "name": "Naked Street Motorcycle",
+      "slug": "naked-street-motorcycle",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/naked-street-motorcycle",
+      "triangles": 18806,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (1976KB -> 1016KB)"
+    },
+    "./street_lamp.glb": {
+      "name": "Modern LED Street Light",
+      "slug": "modern-led-street-light",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/modern-led-street-light",
+      "triangles": 19498,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 512px (q76) for fast web/mobile loading (1233KB -> 729KB)"
+    },
+    "./tree_elm.glb": {
+      "name": "Elm Tree",
+      "slug": "elm-tree",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/elm-tree",
+      "triangles": 19238,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 512px (q76) for fast web/mobile loading (3452KB -> 813KB)"
+    },
+    "./building_townhouse.glb": {
+      "name": "Brownstone Townhouse",
+      "slug": "brownstone-townhouse",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/brownstone-townhouse",
+      "triangles": 19014,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (2080KB -> 937KB)"
+    },
+    "./building_cafe.glb": {
+      "name": "Corner Cafe Building",
+      "slug": "corner-cafe-building",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/corner-cafe-building",
+      "triangles": 18598,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (2128KB -> 953KB)"
+    },
+    "./building_shop.glb": {
+      "name": "Bookstore Storefront",
+      "slug": "bookstore-storefront",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/bookstore-storefront",
+      "triangles": 19746,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (1752KB -> 946KB)"
+    },
+    "./building_house_red.glb": {
+      "name": "Red Suburban House",
+      "slug": "red-suburban-house",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/red-suburban-house",
+      "triangles": 18686,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (2200KB -> 1018KB)"
+    },
+    "./building_apt.glb": {
+      "name": "Modern Apartment Building",
+      "slug": "modern-apartment-building",
+      "license": "CC0 1.0 (Public Domain)",
+      "source": "Mint Free 3D Models (mintdotgg/free-3d-models)",
+      "url": "https://mint.gg/free-3d-models/modern-apartment-building",
+      "triangles": 19016,
+      "note": "Embedded PBR JPEG textures resized from 2048px to 768px (q76) for fast web/mobile loading (1972KB -> 1050KB)"
+    }
+  },
+  "cc_by_monsters": {
+    "./zombie_rotten.glb": {
+      "name": "Rotten Zombie",
+      "author": "vinish.dev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://vinish.dev/free-3d-models/zombies",
+      "download_url": "https://vinish-models.pages.dev/zombies/zombie-rotten.glb",
+      "credit": "\"Rotten Zombie\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+      "animations": ["Idle", "Walk", "Run", "Attack", "Bite", "Hit", "Death", "Scream"],
+      "used_for": ["O Errante (001)", "O Corredor (003)"]
+    },
+    "./zombie_brute.glb": {
+      "name": "Zombie Brute",
+      "author": "vinish.dev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://vinish.dev/free-3d-models/zombies",
+      "download_url": "https://vinish-models.pages.dev/zombies/zombie-brute.glb",
+      "credit": "\"Zombie Brute\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+      "animations": ["Idle", "Walk", "Run", "Attack", "Bite", "Hit", "Death", "Scream"],
+      "used_for": ["O Ouvinte (002)"]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "BACKROOMS TERROR",
+  "short_name": "Backrooms",
+  "description": "Jogo completo de terror e sobrevivência 3D nos Backrooms com 3 estágios, criaturas com IA, personalização 3D e multiplayer cooperativo real.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#050203",
+  "theme_color": "#7f0912",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#2a0709"/>
+      <stop offset="55%" stop-color="#110406"/>
+      <stop offset="100%" stop-color="#050203"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4d4d8"/>
+      <stop offset="45%" stop-color="#8b8b94"/>
+      <stop offset="75%" stop-color="#484850"/>
+      <stop offset="100%" stop-color="#1f1f24"/>
+    </linearGradient>
+    <linearGradient id="redglow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2e3d"/>
+      <stop offset="100%" stop-color="#7f0912"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="40" fill="url(#bg)"/>
+  <rect x="14" y="14" width="228" height="228" rx="30" fill="none" stroke="#8f1119" stroke-opacity="0.65" stroke-width="4"/>
+  <!-- corridor perspective frame -->
+  <path d="M36 42 L220 42 L180 86 L76 86 Z" fill="#b89f4e" fill-opacity="0.14"/>
+  <path d="M36 214 L220 214 L180 170 L76 170 Z" fill="#4a3e20" fill-opacity="0.28"/>
+  <rect x="76" y="86" width="104" height="84" fill="none" stroke="url(#redglow)" stroke-width="3" stroke-opacity="0.55"/>
+  <!-- bold BT monogram -->
+  <text x="128" y="156" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="108" font-weight="900" letter-spacing="-4" fill="url(#metal)" stroke="#b91c1c" stroke-width="3">BT</text>
+  <rect x="44" y="182" width="168" height="6" rx="2" fill="url(#redglow)" opacity="0.9"/>
+  <text x="128" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="6" fill="#d4a0a0">TERROR</text>
+</svg>
