@@ -1,9 +1,3 @@
-# Backrooms Terror no Render (plano gratuito).
-# Se o serviço for criado pela tela do Render, use os mesmos valores:
-#   Language: Node
-#   Build Command: npm install
-#   Start Command: npm start
-#   Plano/Compute: Free
 services:
   - type: web
     name: backrooms-terror
@@ -12,3 +6,6 @@ services:
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20

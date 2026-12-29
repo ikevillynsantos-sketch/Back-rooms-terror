@@ -1,1 +1,15 @@
-{"description":"Backrooms Terror — jogo de terror nas Backrooms, com multiplayer pelo servidor","engines":{"node":">=18"},"main":"server.js","name":"backrooms-terror","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
+{
+  "name": "backrooms-terror-server",
+  "version": "2.0.0",
+  "description": "Servidor WebSocket cooperativo real para BACKROOMS TERROR",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
