@@ -1,25 +1,20 @@
-# BACKROOMS TERROR — wrapper Android
+# BACKROOMS TERROR — servidor multiplayer
 
-Este projeto é um app Android separado que abre a versão já publicada em `https://back-rooms-terror.onrender.com/`. Ele não contém nem altera os arquivos do site.
+Servidor Node.js para salas cooperativas via WebSocket, com até quatro participantes. Ele transmite movimento, chat e eventos do jogo; o estado das salas fica em memória e é perdido ao reiniciar o processo.
 
-## Otimizações incluídas
+## Instalação
 
-- `WebViewCompat.startUpWebView` (AndroidX WebKit 1.18.0) inicia as tarefas elegíveis do WebView em uma thread de fundo; a Activity só cria o WebView depois do callback.
-- `prerenderUrlAsync` tenta preparar a página inicial quando o System WebView instalado oferece suporte. Se não houver suporte, ou se o prerender for descartado por pressão de memória, o app continua com a navegação normal.
-- Cache `LOAD_DEFAULT`: respeita os cabeçalhos de cache do servidor, reutiliza recursos válidos e não apaga o cache a cada abertura.
-- WebView usa aceleração de hardware, armazenamento DOM para o jogo, HTTPS sem conteúdo misto inseguro e encerra a instância corretamente ao destruir a Activity.
-- Tela de carregamento, recuperação de erro e botão para tentar novamente.
+Requisitos: Node.js 18 ou superior e npm. Na pasta deste servidor:
 
-A inicialização assíncrona reduz o trabalho de arranque na UI thread. O desempenho durante a execução também depende do processador, memória, rede e conteúdo WebGL do próprio jogo.
-
-O app requer Android 7.0 ou superior (API 24), requisito mínimo do AndroidX WebKit 1.18.0.
-
-## Compilar
-
-Com Android SDK instalado, execute na pasta deste projeto:
-
-```bash
-./gradlew assembleDebug
+```sh
+npm install
+npm start
 ```
 
-O APK de teste sai em `app/build/outputs/apk/debug/app-debug.apk`. A variante debug usa uma chave de teste do Gradle e pode ser instalada manualmente no Android com permissão para instalar apps externos.
+A porta padrão é `8080`; altere-a pela variável de ambiente `PORT`. O endpoint `GET /health` informa se o processo está ativo. O servidor também pode entregar os arquivos estáticos do jogo na mesma porta, buscando-os no diretório do `server.js` ou no caminho indicado por `STATIC_DIR`. Este ZIP separado contém só o servidor; para servir o jogo com ele, forneça os arquivos do pacote principal. O Dockerfile usa Node.js 20 e instala `ws` em produção.
+
+## Publicação e conexão
+
+Publique este diretório em uma hospedagem Node.js/Docker que aceite conexões WebSocket persistentes. O processo serve HTTP/WebSocket sem TLS próprio: configure HTTPS/WSS no provedor ou em um proxy reverso. Em uma página HTTPS, conecte usando `wss://seu-servidor.exemplo`, no campo **MULTIPLAYER** do jogo, ou informe `?server=wss%3A%2F%2Fseu-servidor.exemplo` na URL da página. O GitHub Pages não executa este servidor.
+
+O servidor concede uma janela de reconexão de 30 segundos e usa um segredo de sessão para a retomada. As salas não têm contas de usuário ou senha e são mantidas apenas na memória: para uso público, acrescente autenticação, limites de conexão e monitoramento adequados ao seu ambiente antes de publicar amplamente.
