@@ -1173,6 +1173,17 @@ class BackroomsTerrorGame {
       if (this.player.stepTimer <= 0) {
         this.player.stepTimer = 0.46;
         this.audio.playFootstep(this.level.info.surface, this.player.sprinting ? 0.28 : 0.19, this.player.crouch);
+        if (this.level.info.surface === 'water' && this.level.waterRipples?.length) {
+          const cursor = this.level.waterRippleCursor || 0;
+          this.level.waterRippleCursor = (cursor + 1) % this.level.waterRipples.length;
+          const ripple = this.level.waterRipples[cursor];
+          const side = -(this.level.waterRippleSide || 1);
+          this.level.waterRippleSide = side;
+          ripple.x = this.player.pos.x + Math.cos(this.player.yaw) * 0.16 * side;
+          ripple.z = this.player.pos.z - Math.sin(this.player.yaw) * 0.16 * side;
+          ripple.age = 0;
+          ripple.strength = this.player.sprinting ? 1.22 : this.player.crouch ? 0.62 : 1;
+        }
       }
     }
 
@@ -1180,6 +1191,14 @@ class BackroomsTerrorGame {
     for (const d of this.level.doors) {
       d.openAngle += (d.targetAngle - d.openAngle) * Math.min(1, dt * 5);
       d.pivot.rotation.y = d.openAngle;
+      if (d.isExit && d.escapeSurface) {
+        const escapeActive = !d.locked && d.open;
+        d.escapeSurface.visible = escapeActive;
+        if (d.escapeLight) {
+          const targetIntensity = escapeActive ? 8.5 : 0;
+          d.escapeLight.intensity += (targetIntensity - d.escapeLight.intensity) * Math.min(1, dt * 4.5);
+        }
+      }
     }
 
     // Animate interactive chests opening smoothly (pickups stay physically resting, NO floating/spinning)
@@ -1202,6 +1221,22 @@ class BackroomsTerrorGame {
     if (this.level.waterNormal) {
       this.level.waterNormal.offset.x += dt * 0.035;
       this.level.waterNormal.offset.y += dt * 0.022;
+    }
+    for (const ripple of (this.level.waterRipples || [])) {
+      ripple.age += dt;
+      for (let i = 0; i < ripple.rings.length; i++) {
+        const ring = ripple.rings[i];
+        const life = ripple.age - i * 0.16;
+        if (life < 0 || life >= 0.82) {
+          ring.visible = false;
+          continue;
+        }
+        const phase = life / 0.82;
+        ring.position.set(ripple.x, 0.127 + Math.sin(life * 10 + i) * 0.003, ripple.z);
+        ring.scale.setScalar(0.08 + phase * 0.46);
+        ring.material.opacity = 0.29 * (1 - phase) * ripple.strength;
+        ring.visible = true;
+      }
     }
 
     // Stage 3 floor traps cycle
@@ -1484,12 +1519,12 @@ class BackroomsTerrorGame {
     // Check interaction target
     this.updateInteractPrompt();
 
-    // Update exit reach check when exit door unlocked/open
-    if (Math.hypot(this.player.pos.x - this.level.exitPos.x, this.player.pos.z - this.level.exitPos.z) < 2.2) {
-      const exitDoor = this.level.doors.find(d => d.isExit);
-      if (!exitDoor || !exitDoor.locked) {
-        this.completeStage();
-      }
+    // Complete only after crossing the open exit doorway into its opaque escape light.
+    const exitDoor = this.level.doors.find(d => d.isExit);
+    if (exitDoor && !exitDoor.locked && exitDoor.open &&
+        this.player.pos.z > exitDoor.pos.z + 0.62 &&
+        Math.abs(this.player.pos.x - exitDoor.pos.x) < 1.24) {
+      this.completeStage();
     }
 
     // Update HUD bars & timer
@@ -1541,6 +1576,19 @@ class BackroomsTerrorGame {
           return true;
         }
       }
+    }
+    for (const obstacle of (this.level.obstacles || [])) {
+      const dx = x - obstacle.x;
+      const dz = z - obstacle.z;
+      const c = Math.cos(obstacle.yaw || 0);
+      const s = Math.sin(obstacle.yaw || 0);
+      const localX = dx * c - dz * s;
+      const localZ = dx * s + dz * c;
+      const closestX = THREE.MathUtils.clamp(localX, -obstacle.halfWidth, obstacle.halfWidth);
+      const closestZ = THREE.MathUtils.clamp(localZ, -obstacle.halfDepth, obstacle.halfDepth);
+      const gapX = localX - closestX;
+      const gapZ = localZ - closestZ;
+      if (gapX * gapX + gapZ * gapZ < radius * radius) return true;
     }
     return false;
   }
@@ -3470,16 +3518,17 @@ class BackroomsTerrorGame {
       return k * k * (3 - 2 * k);
     };
 
-    const walkK = smooth(0, 17.6, tSec);
-    const walking = tSec < 17.5;
-    const kz = THREE.MathUtils.lerp(9.2, -9.2, walkK);
-    const mz = THREE.MathUtils.lerp(9.55, -8.85, walkK);
+    const walkK = smooth(0, 12.8, tSec);
+    const walking = tSec < 12.7;
+    const kz = THREE.MathUtils.lerp(9.2, -11.1, walkK);
+    const mz = THREE.MathUtils.lerp(9.55, -10.75, walkK);
 
     if (this.streetKevillyn) {
       this.streetKevillyn.root.position.set(0.54, 0.14, kz);
       const lookSide = Math.sin(tSec * 1.15) * 0.22 * (walking ? 1 : 0.2);
       this.streetKevillyn.root.rotation.y = Math.PI + lookSide * 0.45;
-      this.streetKevillyn.update(dt, walking ? 'walk' : 'idle', walking ? 2.45 : 0, lookSide, 0);
+      this.streetKevillyn.update(dt, walking ? 'walk' : 'idle', walking ? 3.3 : 0, lookSide, 0);
+      if (walking) this.streetKevillyn.currentAction?.setEffectiveTimeScale(1.62);
     }
     if (this.streetMillon) {
       this.streetMillon.root.position.set(-0.56, 0.14, mz);
@@ -3488,7 +3537,8 @@ class BackroomsTerrorGame {
       const spiking = tSec >= 13.33 && tSec <= 20.0;
       const raise = spiking ? 0.92 : 0.55;
       this.streetMillon.setRadioAlert(spiking, raise);
-      this.streetMillon.update(dt, walking ? 'walk' : 'idle', walking ? 2.4 : 0, lookSide, 0);
+      this.streetMillon.update(dt, walking ? 'walk' : 'idle', walking ? 3.3 : 0, lookSide, 0);
+      if (walking) this.streetMillon.currentAction?.setEffectiveTimeScale(1.62);
     }
     if (this.streetRedPt && this.streetRedMat) {
       const pulse = 0.72 + Math.sin(tSec * 5.2) * 0.28;
@@ -3514,7 +3564,7 @@ class BackroomsTerrorGame {
     if (walking) {
       this.prologueStepTimer -= dt;
       if (this.prologueStepTimer <= 0) {
-        this.prologueStepTimer = 0.42;
+        this.prologueStepTimer = 0.34;
         const key = Math.random() > 0.5 ? 'step_concrete_1' : 'step_concrete_2';
         this.playPrologueSfx(key, { gain: 0.28, rate: 0.9 + Math.random() * 0.16 });
       }

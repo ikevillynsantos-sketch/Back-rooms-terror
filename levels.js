@@ -5,7 +5,7 @@ export const STAGE_INFO = [
   { num: 1, title: 'Corredores Amarelos', sub: 'A Queda', desc: 'Salas úmidas sob lâmpadas zumbindo. Procure as 5 chaves e os 5 códigos nas mesas e baús.', surface: 'carpet' },
   { num: 2, title: 'Escritórios Abandonados', sub: 'Turno Interrompido', desc: 'Mesas vazias e crachás de 1998. O silêncio aqui nunca dura muito.', surface: 'carpet' },
   { num: 3, title: 'Salas Inundadas', sub: 'Contenção Rompida', desc: 'Água fria nos tornozelos. Cada passo ecoa pelo corredor alagado.', surface: 'water' },
-  { num: 4, title: 'Piscinas Subterrâneas', sub: 'A Ecoante', desc: 'Azulejos azuis sem saída. Algo caminha do outro lado da névoa.', surface: 'water' },
+  { num: 4, title: 'Piscinas Subterrâneas', sub: 'A Ecoante', desc: 'Paredes amarelas cercam as piscinas sem saída. Algo caminha do outro lado da névoa.', surface: 'water' },
   { num: 5, title: 'Depósitos Escuros', sub: 'Abrigos Baixos', desc: 'Estantes metálicas e vãos baixos nas paredes para se esconder agachado.', surface: 'concrete' },
   { num: 6, title: 'Túneis Subterrâneos', sub: 'O Ouvinte', desc: 'Não fale nem assovie perto dele. O Ouvinte caça apenas pelo som.', surface: 'concrete' },
   { num: 7, title: 'Laboratórios Abandonados', sub: 'Projeto Setor Zero', desc: 'Câmaras seladas de 1998 e a verdade por trás do sinal de rádio.', surface: 'metal' },
@@ -28,18 +28,21 @@ function getStageTheme(stageNum) {
   const map = {
     1: { bg: '#1e1910', fog: '#251f12', fogDensity: 0.042, ambient: 0.42, hemiSky: '#e8d7a5', hemiGround: '#332919', lightColor: '#ffe7ad', lightInt: 5.6, wallH: 3.6, water: false, surface: 'carpet', entities: ['001'], wall: 'yellow', floor: 'carpet', ceiling: 'warm', lowCount: 4, traps: false },
     2: { bg: '#121820', fog: '#182028', fogDensity: 0.040, ambient: 0.42, hemiSky: '#c6d8ec', hemiGround: '#242c34', lightColor: '#ddebfa', lightInt: 5.8, wallH: 3.55, water: false, surface: 'carpet', entities: ['001'], wall: 'office', floor: 'office', ceiling: 'cool', lowCount: 5, traps: false },
-    3: { bg: '#0c1820', fog: '#11212b', fogDensity: 0.042, ambient: 0.38, hemiSky: '#90c8df', hemiGround: '#14232c', lightColor: '#bce4f7', lightInt: 5.4, wallH: 3.7, water: true, waterColor: '#1b5f73', surface: 'water', entities: ['001', '002'], wall: 'flooded', floor: 'concrete', ceiling: 'cool', lowCount: 5, traps: false },
-    4: { bg: '#122830', fog: '#173640', fogDensity: 0.034, ambient: 0.50, hemiSky: '#b2ecec', hemiGround: '#1b4048', lightColor: '#c8f5f5', lightInt: 6.4, wallH: 4.1, water: true, waterColor: '#2ea9b8', surface: 'water', entities: ['002'], wall: 'pool', floor: 'pool', ceiling: 'aqua', lowCount: 4, traps: false },
+    3: { bg: '#211b12', fog: '#2c2418', fogDensity: 0.036, ambient: 0.43, hemiSky: '#ead8a8', hemiGround: '#392d1d', lightColor: '#ffe6ad', lightInt: 5.4, wallH: 3.7, water: true, waterColor: '#8fb4b3', waterOpacity: 0.48, waterRoughness: 0.11, waterNormalScale: 0.58, surface: 'water', entities: ['001', '002'], wall: 'yellow', floor: 'concrete', ceiling: 'warm', lowCount: 5, traps: false },
+    4: { bg: '#122830', fog: '#173640', fogDensity: 0.034, ambient: 0.50, hemiSky: '#b2ecec', hemiGround: '#1b4048', lightColor: '#c8f5f5', lightInt: 6.4, wallH: 4.1, water: true, waterColor: '#2ea9b8', surface: 'water', entities: ['002'], wall: 'yellow', floor: 'pool', ceiling: 'aqua', lowCount: 4, traps: false },
     5: { bg: '#120f0c', fog: '#181410', fogDensity: 0.048, ambient: 0.32, hemiSky: '#a89a82', hemiGround: '#201a14', lightColor: '#f5cfa0', lightInt: 5.0, wallH: 3.8, water: false, surface: 'concrete', entities: ['001', '003'], wall: 'storage', floor: 'concrete', ceiling: 'dark', lowCount: 8, traps: false },
-    6: { bg: '#0a0e13', fog: '#0f141c', fogDensity: 0.052, ambient: 0.28, hemiSky: '#788ca2', hemiGround: '#14181e', lightColor: '#b0cde8', lightInt: 4.8, wallH: 3.55, water: true, waterColor: '#1f3640', surface: 'concrete', entities: ['002', '002'], wall: 'tunnel', floor: 'concrete', ceiling: 'dark', lowCount: 7, traps: false },
+    6: { bg: '#0a0e13', fog: '#0f141c', fogDensity: 0.052, ambient: 0.28, hemiSky: '#788ca2', hemiGround: '#14181e', lightColor: '#b0cde8', lightInt: 4.8, wallH: 3.55, water: true, waterColor: '#1f3640', surface: 'concrete', entities: ['002', '002'], wall: 'yellow', floor: 'concrete', ceiling: 'dark', lowCount: 7, traps: false },
     7: { bg: '#101a22', fog: '#15222c', fogDensity: 0.038, ambient: 0.45, hemiSky: '#c4e0f2', hemiGround: '#1f2b34', lightColor: '#deeffc', lightInt: 6.0, wallH: 3.7, water: false, surface: 'metal', entities: ['001', '002'], wall: 'lab', floor: 'lab', ceiling: 'cool', lowCount: 5, traps: false },
     8: { bg: '#140e0d', fog: '#1b1312', fogDensity: 0.044, ambient: 0.36, hemiSky: '#e8b69e', hemiGround: '#221715', lightColor: '#f2c0a4', lightInt: 5.6, wallH: 4.0, water: false, surface: 'metal', entities: ['001', '002', '003'], wall: 'industrial', floor: 'concrete', ceiling: 'dark', lowCount: 7, traps: true }
   };
+  let theme;
   if (stageNum >= 9) {
     const pick = ((stageNum - 1) % 8) + 1;
-    return { ...map[pick], wallH: 3.75, lowCount: 6, entities: ['001', '002', '003'], traps: pick === 8 };
+    theme = { ...map[pick], wallH: 3.75, lowCount: 6, entities: ['001', '002', '003'], traps: pick === 8 };
+  } else {
+    theme = map[stageNum] || map[1];
   }
-  return map[stageNum] || map[1];
+  return theme.water ? { ...theme, wall: 'yellow' } : theme;
 }
 
 function getThemeMaterials(theme, tx, cols, rows) {
@@ -430,18 +433,36 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
       new THREE.PlaneGeometry(worldW, worldH),
       new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(theme.waterColor),
-        roughness: 0.14,
+        roughness: theme.waterRoughness ?? 0.14,
         metalness: 0.12,
         transparent: true,
-        opacity: 0.58,
+        opacity: theme.waterOpacity ?? 0.58,
         normalMap: waterNormal,
-        normalScale: new THREE.Vector2(0.45, 0.45),
+        normalScale: new THREE.Vector2(theme.waterNormalScale ?? 0.45, theme.waterNormalScale ?? 0.45),
         envMapIntensity: 1.35
       })
     );
     waterMesh.rotation.x = -Math.PI / 2;
     waterMesh.position.set(worldW / 2, 0.11, worldH / 2);
     scene.add(waterMesh);
+  }
+  const waterRipples = [];
+  if (waterMesh) {
+    const rippleGeo = new THREE.TorusGeometry(1, 0.014, 5, 40);
+    for (let i = 0; i < 8; i++) {
+      const rings = [0, 0.16].map(() => {
+        const ring = new THREE.Mesh(rippleGeo, new THREE.MeshBasicMaterial({
+          color: '#d9f0ea', transparent: true, opacity: 0, depthWrite: false
+        }));
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.128;
+        ring.visible = false;
+        ring.renderOrder = 2;
+        scene.add(ring);
+        return ring;
+      });
+      waterRipples.push({ rings, age: Infinity, x: 0, z: 0, strength: 1 });
+    }
   }
 
   // Walls via InstancedMesh
@@ -568,6 +589,7 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
     .sort(() => rng() - 0.5);
 
   const taken = new Set();
+  const obstacles = [];
   const takeCell = (minDist = 0) => {
     for (const c of usable) {
       const k = `${c.x},${c.z}`;
@@ -594,6 +616,20 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
   const exitLight = new THREE.PointLight('#10b981', 5.5, 9.5, 1.8);
   exitLight.position.set(exitPos.x, 2.5, exitPos.z - cs / 2 + 0.9);
   scene.add(exitLight);
+  const exitDoorZ = exitPos.z - cs / 2 + 0.25;
+  const escapeSurface = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.98, 2.42),
+    new THREE.MeshStandardMaterial({
+      color: '#f8fafc', emissive: '#ffffff', emissiveIntensity: 2.4,
+      roughness: 0.95, metalness: 0, side: THREE.DoubleSide
+    })
+  );
+  escapeSurface.position.set(exitPos.x, 1.28, exitDoorZ + 0.11);
+  escapeSurface.visible = false;
+  scene.add(escapeSurface);
+  const escapeLight = new THREE.PointLight('#fff8e8', 0, 8.5, 1.35);
+  escapeLight.position.set(exitPos.x, 1.45, exitDoorZ + 0.62);
+  scene.add(escapeLight);
 
   const doors = [{
     id: 'door_exit',
@@ -609,7 +645,9 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
     requiresPower: true,
     requiresKeys: 5,
     requiresCode: true,
-    isExit: true
+    isExit: true,
+    escapeSurface,
+    escapeLight
   }];
   grid[exitCell.z][exitCell.x] = 0;
 
@@ -655,12 +693,14 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
     return best;
   };
   const wm = findWallMount() || { x: spawnCell.x, z: spawnCell.z, faceX: (spawnCell.x + 0.5) * cs, faceZ: spawnCell.z * cs, nx: 0, nz: 1 };
+  taken.add(`${wm.x},${wm.z}`);
   const swMountY = 1.48;
   const swPos = { x: wm.faceX + wm.nx * 0.55, z: wm.faceZ + wm.nz * 0.55 };
 
   const swGroup = new THREE.Group();
-  swGroup.position.set(wm.faceX + wm.nx * 0.135, swMountY, wm.faceZ + wm.nz * 0.135);
+  swGroup.position.set(wm.faceX + wm.nx * 0.24, swMountY, wm.faceZ + wm.nz * 0.24);
   swGroup.rotation.y = Math.atan2(wm.nx, wm.nz);
+  obstacles.push({ x: swGroup.position.x, z: swGroup.position.z, halfWidth: 0.38, halfDepth: 0.22, yaw: swGroup.rotation.y, type: 'breaker' });
 
   const pbCaseMat = tx.getBrushedAluminumMaterial?.('#4b5563', 0.42, 0.72) || metalMat;
   const pbInnerMat = tx.getBrushedAluminumMaterial?.('#1b2026', 0.78, 0.42) || metalMat;
@@ -812,6 +852,7 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
       ch.group.position.set(px, 0, pz);
       ch.group.rotation.y = faceYaw;
       scene.add(ch.group);
+      obstacles.push({ x: px, z: pz, halfWidth: 0.46, halfDepth: 0.30, yaw: faceYaw, type: 'chest' });
 
       // Item posicionado fisicamente dentro da cavidade oca do baú
       itemSpec.mesh.position.set(px, ch.surfaceY + 0.015, pz);
@@ -845,6 +886,9 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
       furn.group.position.set(px, 0, pz);
       furn.group.rotation.y = faceYaw;
       scene.add(furn.group);
+      obstacles.push(furnKind === 'shelf'
+        ? { x: px, z: pz, halfWidth: 0.62, halfDepth: 0.30, yaw: faceYaw, type: 'shelf' }
+        : { x: px, z: pz, halfWidth: 0.64, halfDepth: 0.38, yaw: faceYaw, type: 'desk' });
 
       itemSpec.mesh.position.set(px, furn.surfaceY, pz);
       itemSpec.mesh.rotation.y = (rng() - 0.5) * 0.45;
@@ -1006,6 +1050,8 @@ export function buildLevel(stageNum, tx, seed = null, difficulty = 'medium') {
     dust,
     waterMesh,
     waterNormal,
+    waterRipples,
+    obstacles,
     entitySpecs,
     objectives
   };
